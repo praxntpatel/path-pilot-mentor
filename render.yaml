@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: path-pilot-backend
+    env: python
+    buildCommand: "pip install uv && uv pip install --system -e ."
+    startCommand: "uvicorn app.app:app --host 0.0.0.0 --port $PORT"
+    plan: free
+    disk:
+      name: chroma-db-volume
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: CHROMA_DB_DIR
+        value: /data/chroma_db
+      - key: GEMINI_API_KEY
+        sync: false # Set this in Render dashboard
